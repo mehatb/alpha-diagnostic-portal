@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Alpha Diagnostic Centre</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Alpha Diagnostic Centre</h1>
+    <nav>
+      <button onclick="showPage('booking')">Book Appointment</button>
+      <button onclick="showPage('admin')">Admin</button>
+    </nav>
+  </header>
+
+  <!-- Booking Page -->
+  <section id="booking" class="page">
+    <h2>Book Your Appointment</h2>
+    <form id="appointmentForm">
+      <label>Name: <input type="text" id="name" required></label>
+      <label>Phone: <input type="tel" id="phone" required></label>
+      <label>Test Type:
+        <select id="testType">
+          <option>Ultrasound</option>
+          <option>Blood Test</option>
+          <option>MRI</option>
+          <option>CT Scan</option>
+          <option>Urine Test</option>
+          <option>Stool Test</option>
+          <option>Pregnancy Test</option>
+          <option>Full Body Checkup</option>
+        </select>
+      </label>
+      <label>Date: <input type="date" id="date" required></label>
+      <button type="submit">Book</button>
+    </form>
+    <p id="successMsg" style="color:green; display:none;">✅ Appointment booked successfully!</p>
+  </section>
+
+  <!-- Admin Page -->
+  <section id="admin" class="page" style="display:none;">
+    <h2>Admin Panel</h2>
+    <input type="password" id="adminPin" placeholder="Enter PIN">
+    <button onclick="loginAdmin()">Login</button>
+    <div id="adminContent" style="display:none;">
+      <h3>All Appointments</h3>
+      <table border="1" cellpadding="5">
+        <thead>
+          <tr>
+            <th>Name</th><th>Phone</th><th>Test</th><th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentsTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
